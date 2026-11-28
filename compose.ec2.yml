@@ -1,0 +1,18 @@
+services:
+  origin:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [tickets]
+    environment:
+      EC2_DOMAIN: ${EC2_DOMAIN:?Define EC2_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  caddy-data:
+  caddy-config:
+

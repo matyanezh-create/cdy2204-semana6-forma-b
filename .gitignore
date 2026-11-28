@@ -1,0 +1,7 @@
+.env
+data/
+target/
+*.pem
+*.jks
+*.postman_environment.json
+

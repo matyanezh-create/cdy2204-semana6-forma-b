@@ -1,0 +1,4 @@
+{$EC2_DOMAIN} {
+    reverse_proxy tickets:8080
+}
+
